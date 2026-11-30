@@ -38,7 +38,7 @@ if (supabaseUrl && supabaseAnonKey) {
 // ==========================================
 const CHANGELOG = [
   { version: '0.4.25', date: 'Nov 30, 2026', items: [
-    'The Save button in a workout is now an "Auto-saved" label. Your workout in progress always saved itself as you went; tap Log Workout when you\'re done to record it.',
+    'The Save button in a workout is gone. Your workout in progress always saved itself as you went, and a small "Auto-saved" note by the title now says so. Tap Log Workout when you\'re done to record it.',
   ]},
   { version: '0.4.24', date: 'Nov 22, 2026', items: [
     'New "What\'s new" link under the version number, so you can see what changed in each update.',
@@ -2032,12 +2032,6 @@ function TrackingApp({ user, blueprintDay, globalHistory, editSessionId, onBack,
               <button onClick={() => setShowPlateMath(true)} className="text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors border bg-cyan-900/30 border-cyan-800/50 text-cyan-400 hover:bg-cyan-800/50 hover:text-white flex items-center gap-1.5 shadow-sm">
                 <CalculatorIcon size={14} /> <span className="hidden sm:inline">Plate Math</span>
               </button>
-              {!editSessionId && (
-                  // The workout in progress saves to this device on every change, so this is a label, not a button.
-                  <span className="text-xs font-semibold px-2 py-1.5 text-emerald-500/80 flex items-center gap-1" title="Your workout saves on this device as you go. Tap Log Workout to record it.">
-                    <Check size={14} /> Auto-saved
-                  </span>
-              )}
               <button onClick={clearSessionData} className="text-xs text-red-500 hover:text-red-400 font-semibold px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/20 transition-colors" title="Reset Session Data">
                 <RotateCcw size={14} />
               </button>
@@ -2046,7 +2040,11 @@ function TrackingApp({ user, blueprintDay, globalHistory, editSessionId, onBack,
 
         <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div className="w-full md:w-auto flex-grow pr-4">
-            <p className={`${editSessionId ? 'text-amber-500' : 'text-cyan-500'} font-semibold text-sm tracking-widest uppercase mb-1`}>{editSessionId ? 'Editing Past Session' : 'Session Tracker'}</p>
+            <p className={`${editSessionId ? 'text-amber-500' : 'text-cyan-500'} font-semibold text-sm tracking-widest uppercase mb-1 flex items-center gap-2`}>
+              {editSessionId ? 'Editing Past Session' : 'Session Tracker'}
+              {/* The workout in progress saves to this device on every change. */}
+              {!editSessionId && <span className="normal-case tracking-normal text-[11px] font-medium text-emerald-500/70 flex items-center gap-0.5" title="Your workout saves on this device as you go. Tap Log Workout to record it."><Check size={12} /> Auto-saved</span>}
+            </p>
             <input 
                 type="text" 
                 value={dayTitle} 
