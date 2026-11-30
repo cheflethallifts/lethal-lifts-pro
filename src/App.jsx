@@ -37,6 +37,9 @@ if (supabaseUrl && supabaseAnonKey) {
 // so every version bump adds an entry here in plain, user-facing words.
 // ==========================================
 const CHANGELOG = [
+  { version: '0.4.25', date: 'Nov 30, 2026', items: [
+    'The Save button in a workout is now an "Auto-saved" label. Your workout in progress always saved itself as you went; tap Log Workout when you\'re done to record it.',
+  ]},
   { version: '0.4.24', date: 'Nov 22, 2026', items: [
     'New "What\'s new" link under the version number, so you can see what changed in each update.',
     'Export to Coach now ends with a small "Logged with Lethal Lifts" line.',
@@ -1636,7 +1639,6 @@ function TrackingApp({ user, blueprintDay, globalHistory, editSessionId, onBack,
   
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [quickSaveState, setQuickSaveState] = useState("Quick Save");
   const [historyCache, setHistoryCache] = useState({});
   const [prevDuration, setPrevDuration] = useState('');
 
@@ -1868,20 +1870,6 @@ function TrackingApp({ user, blueprintDay, globalHistory, editSessionId, onBack,
     }
   }, [workoutData, date, duration, notes, dayTitle, blueprintDay, editSessionId]);
 
-  const forceQuickSave = () => {
-    if (editSessionId || isLogged.current) return; 
-    safeStorageSet('lethal_workout_cache', JSON.stringify({
-        dayId: blueprintDay ? blueprintDay.id : '',
-        dayTitle: dayTitle,
-        date,
-        duration,
-        notes,
-        workoutData
-    }));
-    setQuickSaveState("Saved!");
-    setTimeout(() => setQuickSaveState("Quick Save"), 2000);
-  };
-
   const handleExerciseNameChange = (exIdx, newName) => {
     const newData = [...workoutData];
     newData[exIdx].name = newName;
@@ -2045,9 +2033,10 @@ function TrackingApp({ user, blueprintDay, globalHistory, editSessionId, onBack,
                 <CalculatorIcon size={14} /> <span className="hidden sm:inline">Plate Math</span>
               </button>
               {!editSessionId && (
-                  <button onClick={forceQuickSave} className={"text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors border " + (quickSaveState === "Saved!" ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-neutral-800 border-neutral-700 text-neutral-300 hover:text-white')}>
-                    {quickSaveState === "Saved!" ? "✓ Saved" : "Save"}
-                  </button>
+                  // The workout in progress saves to this device on every change, so this is a label, not a button.
+                  <span className="text-xs font-semibold px-2 py-1.5 text-emerald-500/80 flex items-center gap-1" title="Your workout saves on this device as you go. Tap Log Workout to record it.">
+                    <Check size={14} /> Auto-saved
+                  </span>
               )}
               <button onClick={clearSessionData} className="text-xs text-red-500 hover:text-red-400 font-semibold px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/20 transition-colors" title="Reset Session Data">
                 <RotateCcw size={14} />
