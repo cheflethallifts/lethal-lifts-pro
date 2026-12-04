@@ -37,6 +37,9 @@ if (supabaseUrl && supabaseAnonKey) {
 // so every version bump adds an entry here in plain, user-facing words.
 // ==========================================
 const CHANGELOG = [
+  { version: '0.4.26', date: 'Dec 4, 2026', items: [
+    'Deleting the first exercise of a superset no longer links the next one to the exercise above it. The rest of the superset stays together on its own.',
+  ]},
   { version: '0.4.25', date: 'Nov 30, 2026', items: [
     'The Save button in a workout is gone. Your workout in progress always saved itself as you went, and a small "Auto-saved" note by the title now says so. Tap Log Workout when you\'re done to record it.',
   ]},
@@ -76,6 +79,18 @@ const CHANGELOG = [
   ]},
 ];
 const APP_VERSION = CHANGELOG[0].version;
+
+// isSuperset means "linked to the exercise above". Removing the first exercise of a superset
+// would otherwise chain the next one onto whatever exercise sits above the block, so it starts the block instead.
+const removeExerciseKeepingSupersets = (exercises, idx) => {
+  const removed = exercises[idx];
+  const remaining = exercises.filter((_, i) => i !== idx);
+  const removedStartedBlock = idx === 0 || !(removed && removed.isSuperset);
+  if (removedStartedBlock && remaining[idx] && remaining[idx].isSuperset) {
+    remaining[idx] = Object.assign({}, remaining[idx], { isSuperset: false });
+  }
+  return remaining;
+};
 
 const safeStorageGet = (key, defaultVal = null) => {
   try { return localStorage.getItem(key) || defaultVal; } catch (e) { return defaultVal; }
@@ -1154,7 +1169,7 @@ function ProgramSetup({ user, program, setProgram, blueprints, setBlueprints, on
   const handleExerciseUpdate = (dayId, exIdx, field, val) => setLocalProgram(localProgram.map(d => d.id === dayId ? Object.assign({}, d, { exercises: d.exercises.map((ex, i) => i === exIdx ? Object.assign({}, ex, { [field]: val }) : ex) }) : d));
   
   const addExercise = (dayId) => setLocalProgram(localProgram.map(d => d.id === dayId ? Object.assign({}, d, { exercises: [...d.exercises, { name: '', targetSets: 3, targetReps: '', isSuperset: false }] }) : d));
-  const removeExercise = (dayId, exIdx) => setLocalProgram(localProgram.map(d => d.id === dayId ? Object.assign({}, d, { exercises: d.exercises.filter((_, i) => i !== exIdx) }) : d));
+  const removeExercise = (dayId, exIdx) => setLocalProgram(localProgram.map(d => d.id === dayId ? Object.assign({}, d, { exercises: removeExerciseKeepingSupersets(d.exercises, exIdx) }) : d));
 
   const toggleDayTimer = (dayId) => setLocalProgram(localProgram.map(d => d.id === dayId ? Object.assign({}, d, { timerEnabled: d.timerEnabled === false ? true : false }) : d));
   const toggleDayTargetReps = (dayId) => setLocalProgram(localProgram.map(d => d.id === dayId ? Object.assign({}, d, { targetRepsEnabled: !d.targetRepsEnabled }) : d));
@@ -1915,9 +1930,7 @@ function TrackingApp({ user, blueprintDay, globalHistory, editSessionId, onBack,
   };
 
   const removeExerciseBlock = (exIdx) => {
-    const newData = [...workoutData];
-    newData.splice(exIdx, 1);
-    setWorkoutData(newData);
+    setWorkoutData(removeExerciseKeepingSupersets(workoutData, exIdx));
   };
 
   const clearSessionData = () => {
