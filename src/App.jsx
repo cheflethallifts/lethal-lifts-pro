@@ -37,6 +37,9 @@ if (supabaseUrl && supabaseAnonKey) {
 // so every version bump adds an entry here in plain, user-facing words.
 // ==========================================
 const CHANGELOG = [
+  { version: '0.4.27', date: 'Dec 5, 2026', items: [
+    'The Total Volume and Weight Trend charts no longer cram every date together. They now label about 5 evenly spaced points, always including your first and latest, with shorter dates like "Dec 4".',
+  ] },
   { version: '0.4.26', date: 'Dec 4, 2026', items: [
     'Deleting the first exercise of a superset no longer links the next one to the exercise above it. The rest of the superset stays together on its own.',
   ]},
@@ -122,6 +125,16 @@ const formatSafeDate = (dateStr) => {
   }
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 };
+
+// Charts label only a handful of evenly spaced points (always the first and last) so dates and numbers don't pile on top of each other.
+const chartLabelIndices = (count, maxLabels = 5) => {
+  const picked = new Set();
+  if (count <= 0) return picked;
+  if (count <= maxLabels) { for (let i = 0; i < count; i++) picked.add(i); return picked; }
+  for (let k = 0; k < maxLabels; k++) picked.add(Math.round(k * (count - 1) / (maxLabels - 1)));
+  return picked;
+};
+const chartAxisDate = (dateStr) => formatSafeDate(dateStr).replace(/, \d{4}$/, '');
 
 const getSafeTime = (dateStr) => {
   if (!dateStr || typeof dateStr !== 'string') return 0;
@@ -2527,6 +2540,7 @@ function ProgressHub({ globalHistory, blueprints, masterExercises, onBack, unitP
   }
 
   const hasEnoughData = chartData.length >= 2;
+  const volumeLabelIdx = chartLabelIndices(chartData.length);
   let points = "";
   let minVal = 0;
   let maxVal = 0;
@@ -2673,12 +2687,12 @@ function ProgressHub({ globalHistory, blueprints, masterExercises, onBack, unitP
                   return (
                     <g key={i}>
                       <circle cx={x} cy={y} r="2.5" fill="#a855f7" stroke="#0a0a0a" strokeWidth="1" />
-                      <text x={x} y={y - 5} fontSize="3.5" fill="#e5e7eb" textAnchor={i === 0 ? "start" : i === chartData.length - 1 ? "end" : "middle"} fontWeight="bold">
+                      {volumeLabelIdx.has(i) && <text x={x} y={y - 5} fontSize="3.5" fill="#e5e7eb" textAnchor={i === 0 ? "start" : i === chartData.length - 1 ? "end" : "middle"} fontWeight="bold">
                         {Math.round(d.totalVolume).toLocaleString()}
-                      </text>
-                      <text x={x} y={105} fontSize="3" fill="#6b7280" textAnchor={i === 0 ? "start" : i === chartData.length - 1 ? "end" : "middle"}>
-                        {d.displayDate}
-                      </text>
+                      </text>}
+                      {volumeLabelIdx.has(i) && <text x={x} y={105} fontSize="3" fill="#6b7280" textAnchor={i === 0 ? "start" : i === chartData.length - 1 ? "end" : "middle"}>
+                        {chartAxisDate(d.date)}
+                      </text>}
                     </g>
                   );
                 })}
@@ -2913,6 +2927,7 @@ function WeightTracker({ user, weightHistory, setWeightHistory, weightGoals, set
   const combinedData = [...weightHistory].sort((a, b) => getSafeTime(a.date) - getSafeTime(b.date));
 
   const hasEnoughData = combinedData.length >= 2;
+  const weightLabelIdx = chartLabelIndices(combinedData.length);
   let points = "";
   let minVal = 0;
   let maxVal = 0;
@@ -3171,12 +3186,12 @@ function WeightTracker({ user, weightHistory, setWeightHistory, weightGoals, set
                   return (
                     <g key={i}>
                       <circle cx={x} cy={y} r="2.5" fill="#22d3ee" stroke="#0a0a0a" strokeWidth="1" />
-                      <text x={x} y={y - 5} fontSize="3.5" fill="#e5e7eb" textAnchor={i === 0 ? "start" : i === combinedData.length - 1 ? "end" : "middle"} fontWeight="bold">
+                      {weightLabelIdx.has(i) && <text x={x} y={y - 5} fontSize="3.5" fill="#e5e7eb" textAnchor={i === 0 ? "start" : i === combinedData.length - 1 ? "end" : "middle"} fontWeight="bold">
                         {d.weight}
-                      </text>
-                      <text x={x} y={105} fontSize="3" fill="#6b7280" textAnchor={i === 0 ? "start" : i === combinedData.length - 1 ? "end" : "middle"}>
-                        {formatSafeDate(d.date)}
-                      </text>
+                      </text>}
+                      {weightLabelIdx.has(i) && <text x={x} y={105} fontSize="3" fill="#6b7280" textAnchor={i === 0 ? "start" : i === combinedData.length - 1 ? "end" : "middle"}>
+                        {chartAxisDate(d.date)}
+                      </text>}
                     </g>
                   );
                 })}
