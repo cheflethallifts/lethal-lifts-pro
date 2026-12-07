@@ -37,6 +37,10 @@ if (supabaseUrl && supabaseAnonKey) {
 // so every version bump adds an entry here in plain, user-facing words.
 // ==========================================
 const CHANGELOG = [
+  { version: '1.0', date: 'Dec 7, 2026', items: [
+    'Lethal Lifts is officially launched! The beta is over, and the app is now version 1.0.',
+    'A huge thank you to everyone who tested it, logged real workouts and reported bugs along the way. You made it better.',
+  ] },
   { version: '0.4.27', date: 'Dec 5, 2026', items: [
     'The Total Volume and Weight Trend charts no longer cram every date together. They now label about 5 evenly spaced points, always including your first and latest, with shorter dates like "Dec 4".',
   ] },
@@ -714,7 +718,7 @@ function LandingPage({ program, cachedSession, onClearCache, onLaunchSession, on
             <div className="relative z-10">
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-neutral-900/50 border border-neutral-800 text-[10px] font-bold tracking-widest text-cyan-500 mb-3 shadow-sm">
                  <div className={`w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-cyan-500 animate-[pulse_2s_ease-in-out_infinite]' : 'bg-amber-500'}`}></div>
-                 v{APP_VERSION} beta
+                 v{APP_VERSION}
               </div>
               <button onClick={openWhatsNew} className="flex items-center gap-1.5 text-[11px] font-semibold text-neutral-500 hover:text-cyan-400 transition-colors -mt-1 mb-2">
                 {hasUnseenUpdate && <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>}
