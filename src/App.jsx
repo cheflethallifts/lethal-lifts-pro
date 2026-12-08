@@ -37,6 +37,10 @@ if (supabaseUrl && supabaseAnonKey) {
 // so every version bump adds an entry here in plain, user-facing words.
 // ==========================================
 const CHANGELOG = [
+  { version: '1.1', date: 'Dec 8, 2026', items: [
+    'You can now reorder exercises in the Program Manager. Use the up and down arrows next to each exercise number to move it.',
+    'Superset links stay in place when you move exercises. Moving an exercise into a linked spot makes it part of that superset, and the link button changes that with one tap.',
+  ] },
   { version: '1.0', date: 'Dec 7, 2026', items: [
     'Lethal Lifts is officially launched! The beta is over, and the app is now version 1.0.',
     'A huge thank you to everyone who tested it, logged real workouts and reported bugs along the way. You made it better.',
@@ -97,6 +101,17 @@ const removeExerciseKeepingSupersets = (exercises, idx) => {
     remaining[idx] = Object.assign({}, remaining[idx], { isSuperset: false });
   }
   return remaining;
+};
+
+// Swaps an exercise with its neighbour (dir -1 = up, +1 = down). The superset links stay with the slots,
+// so the day's superset layout doesn't change, only which exercise sits in which slot.
+const moveExerciseKeepingSupersetSlots = (exercises, idx, dir) => {
+  const target = idx + dir;
+  if (target < 0 || target >= exercises.length) return exercises;
+  const next = exercises.slice();
+  next[idx] = Object.assign({}, exercises[target], { isSuperset: !!exercises[idx].isSuperset });
+  next[target] = Object.assign({}, exercises[idx], { isSuperset: !!exercises[target].isSuperset });
+  return next;
 };
 
 const safeStorageGet = (key, defaultVal = null) => {
@@ -1186,6 +1201,7 @@ function ProgramSetup({ user, program, setProgram, blueprints, setBlueprints, on
   const handleExerciseUpdate = (dayId, exIdx, field, val) => setLocalProgram(localProgram.map(d => d.id === dayId ? Object.assign({}, d, { exercises: d.exercises.map((ex, i) => i === exIdx ? Object.assign({}, ex, { [field]: val }) : ex) }) : d));
   
   const addExercise = (dayId) => setLocalProgram(localProgram.map(d => d.id === dayId ? Object.assign({}, d, { exercises: [...d.exercises, { name: '', targetSets: 3, targetReps: '', isSuperset: false }] }) : d));
+  const moveExercise = (dayId, exIdx, dir) => setLocalProgram(localProgram.map(d => d.id === dayId ? Object.assign({}, d, { exercises: moveExerciseKeepingSupersetSlots(d.exercises, exIdx, dir) }) : d));
   const removeExercise = (dayId, exIdx) => setLocalProgram(localProgram.map(d => d.id === dayId ? Object.assign({}, d, { exercises: removeExerciseKeepingSupersets(d.exercises, exIdx) }) : d));
 
   const toggleDayTimer = (dayId) => setLocalProgram(localProgram.map(d => d.id === dayId ? Object.assign({}, d, { timerEnabled: d.timerEnabled === false ? true : false }) : d));
@@ -1447,8 +1463,10 @@ function ProgramSetup({ user, program, setProgram, blueprints, setBlueprints, on
                         <div className={"flex-grow flex flex-col md:flex-row border border-neutral-700 rounded-md overflow-hidden relative z-10 transition-colors " + (isSuperset ? 'bg-neutral-800 border-cyan-500/50 shadow-[0_0_15px_rgba(34,211,238,0.1)]' : 'bg-neutral-800/50')}>
                            
                            <div className="flex flex-grow items-stretch border-b md:border-b-0 md:border-r border-neutral-700 w-full md:w-auto">
-                               <div className="bg-neutral-800 px-3 flex items-center justify-center text-neutral-400 text-sm font-mono border-r border-neutral-700 shrink-0 min-w-[40px]">
-                                   {idx + 1}
+                               <div className="bg-neutral-800 flex flex-col items-center justify-center text-neutral-400 text-sm font-mono border-r border-neutral-700 shrink-0 w-11">
+                                   <button type="button" onClick={() => moveExercise(day.id, idx, -1)} disabled={idx === 0} className="w-full flex justify-center py-1 text-neutral-500 hover:text-cyan-400 disabled:opacity-20 disabled:hover:text-neutral-500 transition-colors" title="Move up" aria-label="Move exercise up"><ChevronUp size={16} /></button>
+                                   <span className="leading-none">{idx + 1}</span>
+                                   <button type="button" onClick={() => moveExercise(day.id, idx, 1)} disabled={idx === day.exercises.length - 1} className="w-full flex justify-center py-1 text-neutral-500 hover:text-cyan-400 disabled:opacity-20 disabled:hover:text-neutral-500 transition-colors" title="Move down" aria-label="Move exercise down"><ChevronDown size={16} /></button>
                                </div>
                                <button type="button" onClick={() => setSelectingFor({ dayId: day.id, exIdx: idx })} className="w-full bg-transparent border-none outline-none px-3 py-3 text-sm text-left transition-colors whitespace-normal break-words leading-snug">
                                    <span className={ex.name ? "text-white" : "text-neutral-500"}>{ex.name || "Select Exercise..."}</span>
