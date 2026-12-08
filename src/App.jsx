@@ -1463,10 +1463,11 @@ function ProgramSetup({ user, program, setProgram, blueprints, setBlueprints, on
                         <div className={"flex-grow flex flex-col md:flex-row border border-neutral-700 rounded-md overflow-hidden relative z-10 transition-colors " + (isSuperset ? 'bg-neutral-800 border-cyan-500/50 shadow-[0_0_15px_rgba(34,211,238,0.1)]' : 'bg-neutral-800/50')}>
                            
                            <div className="flex flex-grow items-stretch border-b md:border-b-0 md:border-r border-neutral-700 w-full md:w-auto">
-                               <div className="bg-neutral-800 flex flex-col items-center justify-center text-neutral-400 text-sm font-mono border-r border-neutral-700 shrink-0 w-11">
-                                   <button type="button" onClick={() => moveExercise(day.id, idx, -1)} disabled={idx === 0} className="w-full flex justify-center py-1 text-neutral-500 hover:text-cyan-400 disabled:opacity-20 disabled:hover:text-neutral-500 transition-colors" title="Move up" aria-label="Move exercise up"><ChevronUp size={16} /></button>
-                                   <span className="leading-none">{idx + 1}</span>
-                                   <button type="button" onClick={() => moveExercise(day.id, idx, 1)} disabled={idx === day.exercises.length - 1} className="w-full flex justify-center py-1 text-neutral-500 hover:text-cyan-400 disabled:opacity-20 disabled:hover:text-neutral-500 transition-colors" title="Move down" aria-label="Move exercise down"><ChevronDown size={16} /></button>
+                               {/* Arrows share the number cell without adding height: the buttons stretch to fill whatever height the row already has. */}
+                               <div className="bg-neutral-800 flex flex-col items-stretch text-neutral-400 text-xs font-mono border-r border-neutral-700 shrink-0 w-11">
+                                   <button type="button" onClick={() => moveExercise(day.id, idx, -1)} disabled={idx === 0} className="flex-1 flex items-end justify-center text-neutral-500 hover:text-cyan-400 disabled:opacity-20 disabled:hover:text-neutral-500 transition-colors" title="Move up" aria-label="Move exercise up"><ChevronUp size={14} /></button>
+                                   <span className="leading-none text-center">{idx + 1}</span>
+                                   <button type="button" onClick={() => moveExercise(day.id, idx, 1)} disabled={idx === day.exercises.length - 1} className="flex-1 flex items-start justify-center text-neutral-500 hover:text-cyan-400 disabled:opacity-20 disabled:hover:text-neutral-500 transition-colors" title="Move down" aria-label="Move exercise down"><ChevronDown size={14} /></button>
                                </div>
                                <button type="button" onClick={() => setSelectingFor({ dayId: day.id, exIdx: idx })} className="w-full bg-transparent border-none outline-none px-3 py-3 text-sm text-left transition-colors whitespace-normal break-words leading-snug">
                                    <span className={ex.name ? "text-white" : "text-neutral-500"}>{ex.name || "Select Exercise..."}</span>
