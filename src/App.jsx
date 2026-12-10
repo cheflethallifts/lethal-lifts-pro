@@ -37,6 +37,9 @@ if (supabaseUrl && supabaseAnonKey) {
 // so every version bump adds an entry here in plain, user-facing words.
 // ==========================================
 const CHANGELOG = [
+  { version: '1.1.1', date: 'Dec 10, 2026', items: [
+    'On iPads and other mid-size screens, page titles like "Drafts & Archives" no longer overlap the Back link in the top left corner.',
+  ] },
   { version: '1.1', date: 'Dec 8, 2026', items: [
     'You can now reorder exercises in the Program Manager. Use the up and down arrows next to each exercise number to move it.',
     'Superset links stay in place when you move exercises. Moving an exercise into a linked spot makes it part of that superset, and the link button changes that with one tap.',
@@ -1091,7 +1094,7 @@ function EquipmentProfile({ onBack, unitPref, showConfirm }) {
     <div className="min-h-screen bg-neutral-950 text-neutral-100 p-4 md:p-8 font-sans pb-24 relative">
       <button onClick={onBack} className="absolute top-4 md:top-8 left-4 md:left-8 flex items-center gap-2 text-neutral-400 hover:text-white transition-colors w-fit"><ArrowLeft size={20} /> Back to Hub</button>
       
-      <div className="max-w-3xl mx-auto space-y-6 mt-12 md:mt-0">
+      <div className="max-w-3xl mx-auto space-y-6 mt-12 xl:mt-0">
         <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <p className="text-emerald-500 font-semibold text-sm tracking-widest uppercase mb-1">Gym Inventory</p>
@@ -1323,7 +1326,7 @@ function ProgramSetup({ user, program, setProgram, blueprints, setBlueprints, on
       return (
           <div className="min-h-screen bg-neutral-950 text-neutral-100 p-4 md:p-8 font-sans pb-24 relative">
               <button onClick={onBack} className="absolute top-4 md:top-8 left-4 md:left-8 flex items-center gap-2 text-neutral-400 hover:text-white transition-colors w-fit"><ArrowLeft size={20} /> Back to Hub</button>
-              <div className="max-w-3xl mx-auto space-y-6 mt-12 md:mt-0">
+              <div className="max-w-3xl mx-auto space-y-6 mt-12 xl:mt-0">
                   <div className="flex justify-between items-center border-b border-neutral-800 pb-6">
                       <div>
                           <p className="text-emerald-500 font-semibold text-sm tracking-widest uppercase mb-1">Drafts & Archives</p>
@@ -1402,7 +1405,7 @@ function ProgramSetup({ user, program, setProgram, blueprints, setBlueprints, on
     <div className="min-h-screen bg-neutral-950 text-neutral-100 p-4 md:p-8 font-sans pb-12 relative">
       <div className="max-w-5xl mx-auto">
         <button onClick={() => setView('hub')} className="absolute top-4 md:top-8 left-4 md:left-8 flex items-center gap-2 text-neutral-400 hover:text-white transition-colors w-fit"><ArrowLeft size={20} /> Back to Library</button>
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b border-neutral-800 pb-6 gap-4 mt-12 md:mt-0">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b border-neutral-800 pb-6 gap-4 mt-12 2xl:mt-0">
           <div className="w-full md:w-1/2">
              <p className="text-emerald-500 font-semibold text-sm tracking-widest uppercase mb-1">Phase Editor</p>
              <div className="flex items-center gap-3">
@@ -2313,7 +2316,7 @@ function EditLogHub({ globalHistory, onLaunchEdit, onBack, supabaseClient, showA
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-100 p-4 md:p-8 font-sans pb-24 relative">
       <button onClick={onBack} className="absolute top-4 md:top-8 left-4 md:left-8 flex items-center gap-2 text-neutral-400 hover:text-white transition-colors w-fit"><ArrowLeft size={20} /> Back to Hub</button>
-      <div className="max-w-3xl mx-auto space-y-6 mt-12 md:mt-0">
+      <div className="max-w-3xl mx-auto space-y-6 mt-12 xl:mt-0">
         <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <p className="text-amber-500 font-semibold text-sm tracking-widest uppercase mb-1">Database Access</p>
@@ -2584,7 +2587,7 @@ function ProgressHub({ globalHistory, blueprints, masterExercises, onBack, unitP
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-100 p-4 md:p-8 font-sans pb-24 relative">
       <button onClick={onBack} className="absolute top-4 md:top-8 left-4 md:left-8 flex items-center gap-2 text-neutral-400 hover:text-white transition-colors w-fit"><ArrowLeft size={20} /> Back to Hub</button>
-      <div className="max-w-4xl mx-auto space-y-6 mt-12 md:mt-0">
+      <div className="max-w-4xl mx-auto space-y-6 mt-12 2xl:mt-0">
         
         <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
@@ -3043,7 +3046,7 @@ function WeightTracker({ user, weightHistory, setWeightHistory, weightGoals, set
      return (
         <div className="min-h-screen bg-neutral-950 text-neutral-100 p-4 md:p-8 font-sans pb-24 relative">
            <button onClick={() => setView('tracker')} className="absolute top-4 md:top-8 left-4 md:left-8 flex items-center gap-2 text-neutral-400 hover:text-white transition-colors w-fit"><ArrowLeft size={20} /> Back to Tracker</button>
-           <div className="max-w-3xl mx-auto space-y-6 mt-12 md:mt-0">
+           <div className="max-w-3xl mx-auto space-y-6 mt-12 xl:mt-0">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-neutral-800 pb-6 gap-4">
                  <div>
                     <p className="text-cyan-500 font-semibold text-sm tracking-widest uppercase mb-1">Goal Engine</p>
@@ -3115,7 +3118,7 @@ function WeightTracker({ user, weightHistory, setWeightHistory, weightGoals, set
      return (
         <div className="min-h-screen bg-neutral-950 text-neutral-100 p-4 md:p-8 font-sans pb-24 relative">
            <button onClick={() => setView('tracker')} className="absolute top-4 md:top-8 left-4 md:left-8 flex items-center gap-2 text-neutral-400 hover:text-white transition-colors w-fit"><ArrowLeft size={20} /> Back to Tracker</button>
-           <div className="max-w-3xl mx-auto space-y-6 mt-12 md:mt-0">
+           <div className="max-w-3xl mx-auto space-y-6 mt-12 xl:mt-0">
               <div className="bg-neutral-900 border border-cyan-500/50 rounded-2xl p-6 shadow-lg space-y-6">
                  <h3 className="font-bold text-xl text-white flex items-center gap-2"><Settings size={20} className="text-cyan-500"/> Phase Parameters</h3>
                  
@@ -3158,7 +3161,7 @@ function WeightTracker({ user, weightHistory, setWeightHistory, weightGoals, set
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-100 p-4 md:p-8 font-sans pb-24 relative">
       <button onClick={onBack} className="absolute top-4 md:top-8 left-4 md:left-8 flex items-center gap-2 text-neutral-400 hover:text-white transition-colors w-fit"><ArrowLeft size={20} /> Back to Hub</button>
-      <div className="max-w-4xl mx-auto space-y-6 mt-12 md:mt-0">
+      <div className="max-w-4xl mx-auto space-y-6 mt-12 2xl:mt-0">
         
         <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
@@ -3390,7 +3393,7 @@ function ExportHub({ globalHistory, onBack, unitPref, showAlert }) {
       return (
         <div className="min-h-screen bg-neutral-950 text-neutral-100 p-4 md:p-8 font-sans pb-24 relative">
           <button onClick={onBack} className="absolute top-4 md:top-8 left-4 md:left-8 flex items-center gap-2 text-neutral-400 hover:text-white transition-colors w-fit"><ArrowLeft size={20} /> Back to Hub</button>
-          <div className="max-w-3xl mx-auto space-y-6 mt-12 md:mt-0">
+          <div className="max-w-3xl mx-auto space-y-6 mt-12 xl:mt-0">
             
             <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div>
